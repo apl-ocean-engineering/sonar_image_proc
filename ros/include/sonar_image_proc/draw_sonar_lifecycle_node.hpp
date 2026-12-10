@@ -15,8 +15,12 @@
 #include "sensor_msgs/msg/image.hpp"
 #include "std_msgs/msg/string.hpp"
 #include "std_msgs/msg/u_int32_multi_array.hpp"
+
+#if __has_include(<cv_bridge/cv_bridge.hpp>)
 #include <cv_bridge/cv_bridge.hpp>
-// #include <cv_bridge/cv_bridge.h>
+#else
+#include <cv_bridge/cv_bridge.h>
+#endif
 
 #include "sonar_image_proc/ColorMaps.h"
 // src/sonar_image_proc/include/sonar_image_proc/ColorMaps.h
