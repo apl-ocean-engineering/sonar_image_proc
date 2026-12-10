@@ -6,13 +6,17 @@
 #include <sstream>
 #include <chrono>
 
+#if __has_include(<cv_bridge/cv_bridge.hpp>)
+#include <cv_bridge/cv_bridge.hpp>
+#else
+#include <cv_bridge/cv_bridge.h>
+#endif
+
 #include "marine_acoustic_msgs/msg/projected_sonar_image.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/image.hpp"
 #include "std_msgs/msg/string.hpp"
 #include "std_msgs/msg/u_int32_multi_array.hpp"
-#include <cv_bridge/cv_bridge.hpp>
-// #include <cv_bridge/cv_bridge.h>
 #include "sonar_image_proc/ColorMaps.h"
 // src/sonar_image_proc/include/sonar_image_proc/ColorMaps.h
 #include "sonar_image_proc/DrawSonar.h"
